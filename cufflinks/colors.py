@@ -47,7 +47,7 @@ def to_rgba(color, alpha):
         return 'rgba' + str(tuple(cl))
     elif 'rgb' in color:
         r, g, b = eval(color.replace('rgb', ''))
-        return 'rgba' + str((r, g, b, alpha))
+        return 'rgba' + str((int(r), int(g), int(b), float(alpha)))
     else:
         return to_rgba(hex_to_rgb(color), alpha)
 
